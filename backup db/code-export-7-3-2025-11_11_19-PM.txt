@@ -1,0 +1,80 @@
+tb_pasien [icon: users, color: blue] {
+  id_pasien int pk
+  norm varchar
+  nama_pasien varchar
+  nik varchar
+  nobpjs varchar
+  jenis_kelamin varchar
+  agama varchar
+  tempat_lahir varchar
+  tgl_lahir date
+  telp varchar
+  alamat text
+  statusenabled enum ('t', 'f')
+  createdAt datetime
+}
+
+tb_user [icon: user, color: blue] {
+  id_user int pk
+  username varchar
+  password varchar
+  nama_lengkap varchar
+  id_role int
+  statusenabled enum ('t', 'f')
+}
+
+tb_pasiendaftar [icon: form, color: green] {
+  id_pasiendaftar int pk
+  id_pasien int
+  id_user int
+  noregistrasi varchar
+  tgl_registrasi datetime
+  status_diperiksa enum ('t', 'f')
+  status_bayar enum ('t', 'f')
+  statusenabled enum ('t', 'f')
+}
+
+tb_role [icon: workday, color: yellow] {
+  id_role int pk
+  nama_role varchar
+  statusenabled enum ('t', 'f')
+}
+
+tb_pelayananpasien [icon: stethoscope, color: green] {
+  id_pelayananpasien int pk
+  id_pasiendaftar int
+  keluhan text
+  tindakan text
+  diagnosa varchar
+  resep_obat text
+  statusenabled enum ('t', 'f')
+  createdAt datetime
+}
+
+tb_biayapelayananpasien [icon: payment, color: green] {
+  id_biayapelayananpasien int pk
+  id_pelayananpasien int
+  id_user int
+  biaya_jasa_dokter int
+  harga_obat int
+  biaya_tindakan int
+  biaya_lain int
+  total_biaya int
+  statusenabled enum ('t', 'f')
+  createdAt datetime
+}
+
+tb_logaktivitasuser [icon: log, color: orange] {
+  id_logaktivitasuser int pk
+  id_user int
+  log text
+  statusenabled enum ('t', 'f')
+  createdAt datetime
+}
+
+tb_pasiendaftar.id_pasien > tb_pasien.id_pasien
+tb_pasiendaftar.id_user > tb_user.id_user
+tb_user.id_role > tb_role.id_role
+tb_pelayananpasien.id_pasiendaftar > tb_pasiendaftar.id_pasiendaftar
+tb_biayapelayananpasien.id_pelayananpasien > tb_pelayananpasien.id_pelayananpasien
+tb_biayapelayananpasien.id_user > tb_user.id_user
